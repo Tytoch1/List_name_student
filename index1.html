@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Student</title>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #070069, #210040fb, #090979);
+            background-size: 300% 300%;
+            animation: gradientBG 10s ease infinite;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            color: white;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .container_btn {
+            gap: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .container_btn .btn1 {
+            background-color: #00d4ff;
+            color: black;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #text {
+            margin: 30px auto 0;
+            max-width: 600px;
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: rgba(0, 212, 255, 0.25);
+            color: #00d4ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Information Student</h1>
+        <div class="container_btn">
+            <button class="btn1" id="btn1" onclick="alertMessage('btn1')">All Student</button>
+            <button class="btn1" id="btn2" onclick="alertMessage('btn2')">Male Student</button>
+            <button class="btn1" id="btn3" onclick="alertMessage('btn3')">Female Student</button>
+        </div>
+        <div id="text"></div>
+    </div>
+
+    <script>
+        const student = [
+            { id: 1, name: "Sokty", age: 20, gender: "Male" },
+            { id: 2, name: "Sithy", age: 19, gender: "Female" },
+            { id: 3, name: "Jonny Sin", age: 21, gender: "Male" },
+            { id: 4, name: "Tola", age: 20, gender: "Female" },
+            { id: 5, name: "Mia kalifa", age: 22, gender: "Male"},
+            { id: 6, name: "Kdey", age: 2, gender: "Female"}
+        ];
+
+        function alertMessage(option) {
+            const output = document.getElementById("text");
+            let filteredStudents = [];
+
+            if (option === 'btn1') {
+                filteredStudents = student;
+            } else if (option === 'btn2') {
+                filteredStudents = student.filter(s => s.gender === "Male");
+            } else if (option === 'btn3') {
+                filteredStudents = student.filter(s => s.gender === "Female");
+            }
+
+            const rows = filteredStudents.map(s => 
+            `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.gender}</td>
+                </tr>
+            `).join("");
+
+            output.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+            `;
+        }
+    </script>
+</body>
+
+</html>
